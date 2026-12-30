@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Exact clean institutional palette inspired by Aditya University */
+  --color-brand-blue: #0b5299;       /* Primary brand blue */
+  --color-brand-blue-dark: #083e75;  /* Hover blue */
+  --color-brand-navy: #0b233b;       /* Deep navy (footer & happenings) */
+  --color-brand-gold: #be9337;       /* Gold accent */
+  --color-brand-gold-dark: #a67d29;
+  --color-brand-orange: #cf6c38;     /* Terracotta top stripe & accent cards */
+  --color-brand-ticker: #d39b34;     /* Ticker top accent border */
+
+  --color-surface: #f8f8f8;          /* Main page & header background */
+  --color-surface-soft: #fafafa;     /* Off-white sections */
+  --color-surface-card: #f0f0f0;     /* Flat light gray cards */
+  --color-border-light: #e2e2e2;
+
+  --font-sans: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--font-roboto), "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: #1a1a1a;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, nav, button {
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Single-line announcement marquee */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.ticker-wrap:hover .ticker-track,
+.ticker-wrap:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ticker-track { animation: none; }
+  .gpu-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .gpu-tab-panel,
+  .hero-enter {
+    animation: none !important;
+  }
+}
+
+/* Silky scroll-triggered reveal */
+.gpu-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.gpu-reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gentle entrance for hero & switched tab panels */
+@keyframes gpu-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: gpu-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gpu-tab-panel {
+  animation: gpu-fade-up 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Sliding underline for navbar links */
+.nav-link-line {
+  position: relative;
+}
+
+.nav-link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 100%;
+  background-color: var(--color-brand-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-line:hover::after,
+.nav-link-line[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Refined interactive card hover */
+.smooth-tile {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.smooth-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(11, 35, 59, 0.08);
+}
+
+/* Smooth button sheen hover */
+.btn-smooth {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-smooth:hover {
+  transform: translateY(-1px);
+}
+
+.btn-smooth:active {
+  transform: translateY(0);
+}
+
+/* Dignified, crisp institutional card styling (no glass glare or wobble) */
+@layer components {
+  .inst-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 2px rgba(11, 35, 59, 0.04);
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.28s ease;
+  }
+
+  .inst-card:hover {
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+    box-shadow: 0 10px 26px rgba(11, 35, 59, 0.08);
+  }
+}
+
+/* Subtle architectural 3D bar depth for Placement Trend chart */
+.bar-3d {
+  position: relative;
+  box-shadow: 3px -1px 0 rgba(11, 35, 59, 0.12);
+}
+
+.bar-3d::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  right: -4px;
+  height: 5px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.12));
+  transform: skewX(-45deg);
+  transform-origin: bottom left;
+}
+
+.bar-3d::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  bottom: 0;
+  width: 4px;
+  background: rgba(11, 35, 59, 0.18);
+  transform: skewY(-45deg);
+  transform-origin: top left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inst-card { transform: none !important; transition: none !important; }
+}
+
+.page-wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .page-wrap { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+
+@media (min-width: 1024px) {
+  .page-wrap { padding-left: 2.5rem; padding-right: 2.5rem; }
+}
+
+/* 4-color accent bar matching Aditya University hero bottom edge */
+.four-color-bar {
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    #0b5299 0% 25%,
+    #cf6c38 25% 50%,
+    #be9337 50% 75%,
+    #0b233b 75% 100%
+  );
+}
