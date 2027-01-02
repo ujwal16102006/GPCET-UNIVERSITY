@@ -1,6 +1,6 @@
 # G Pullaiah University Website
 
-Clean, simple, flat institutional website styled after **Aditya University** (`#0B5299` brand blue, `#0B233B` deep navy, `#BE9337` gold, `#CF6C38` terracotta, `#F8F8F8` clean light surface).
+Institutional Next.js 15 website for **G Pullaiah University, Kurnool** (15.68-acre campus, launching academic year **2027–28**).
 
 ## Quick Start
 
@@ -9,25 +9,73 @@ npm install
 npm run dev
 ```
 
-## Easy Editing (Only 2 Data Files!)
+Production build & run:
 
-- **`src/data/siteData.ts`** — Edit ALL text, address, phone, email, stats, departments, programs, social URLs (LinkedIn, YouTube, Instagram, WhatsApp), news, and leadership here.
-- **`src/data/imageAssets.ts`** — Image path registry. Replace files directly inside `public/images/` using the exact same filenames — zero code edits needed!
-- **`src/app/globals.css`** — All colors and typography tokens in one place.
+```bash
+npm run lint
+npm run build
+npx next start -p 3017
+```
 
-## Floating Social Buttons
+## Project Structure
 
-LinkedIn, YouTube, Instagram, and WhatsApp are rendered strictly as compact floating buttons on the bottom-right side (plus the vertical gold **Apply Now** tab on the right edge) — zero bulky social feed sections.
+```text
+GPCET/
+├── public/
+│   ├── images/
+│   │   ├── branding/          # favicon.png, logo-mark.png
+│   │   ├── hero/              # campus-2.jpg
+│   │   ├── organizations/     # 7 logos (AICTE, UGC, NAAC, NBA, NIRF, IEEE, IDEA Lab)
+│   │   ├── placements/        # placement-cell, robotics-lab, automation-lab, library-study
+│   │   ├── schools/           # engineering, computing, business, sciences
+│   │   └── testimonials/      # student-1, student-2, student-3
+│   └── videos/
+│       └── hero-campus.mp4    # Upright 1280×720 campus drone video
+├── src/
+│   ├── app/
+│   │   ├── api/contact/route.ts
+│   │   ├── about/page.tsx
+│   │   ├── admissions/page.tsx
+│   │   ├── contact/page.tsx
+│   │   ├── departments/[slug]/page.tsx
+│   │   ├── facilities/page.tsx
+│   │   ├── placements/page.tsx
+│   │   ├── programs/page.tsx
+│   │   ├── research/page.tsx
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   ├── not-found.tsx
+│   │   ├── page.tsx
+│   │   ├── robots.ts
+│   │   └── sitemap.ts
+│   ├── components/
+│   │   ├── common/            # BrandImage, BrandWaveEmblem, FloatingActions, PageBanner, ScrollProgress, SmoothReveal
+│   │   ├── forms/             # EnquiryForm
+│   │   ├── home/              # AssociatedOrganizations, HeroCampusVideo, HomeSections, TestimonialsSection
+│   │   ├── layout/            # SiteFooter, SiteHeader
+│   │   └── navigation/        # SearchModal
+│   ├── data/
+│   │   ├── imageAssets.ts     # Centralized active image map
+│   │   └── siteData.ts        # Site text, stats, 2027–28 programmes & org logos
+│   └── lib/
+│       └── utils.ts           # Email & phone validation helpers
+├── eslint.config.mjs
+├── next.config.ts
+├── package.json
+├── package-lock.json
+├── postcss.config.mjs
+└── tsconfig.json
+```
 
-## Pages (10 clean routes)
+## 2027–28 Programme Catalog (`src/data/siteData.ts`)
 
-- `/` — Clean split hero, ticker, values & stats, dark Programs block, blue tabbed Why G Pullaiah section, Placements & Recruiters, Research, Facilities, News mosaic, Footer
-- `/about` — About, Vision & Mission, Management & Accreditations
-- `/programs` — UG/PG Departments explorer
-- `/departments/[slug]` — Individual department page (all 10 branches)
-- `/admissions` — Eligibility, exams & Enquiry form
-- `/research` — Research stats, AICTE IDEA Lab, Makers Forge, NavIC/GNSS
-- `/placements` — Placement placeholders, training & recruiter logo slots
-- `/facilities` — Smart classrooms, Central/Digital library, Labs, Hostel, Bus routes, Clubs & Sports
-- `/news` — Filterable news, events & updates
-- `/contact` — Address, phone, email, Google Map & Enquiry form
+- **UG:** 20 programmes · **2,700** intake seats (16 B.Tech, 2 B.Sc., 1 BCA, 1 BBA)
+- **PG:** 16 programmes · **414** intake seats (9 M.Tech, 2 M.Sc., 2 M.A., 1 MCA, 2 MBA)
+- **Ph.D.:** 15 doctoral areas · **180** overall University intake (3 years)
+- **Total:** **51** programmes/areas · **3,294** total intake seats
+
+## Editing Guide
+
+- **`src/data/siteData.ts`** — Update text, stats, ticker items, associated organization logos, and programmes.
+- **`src/data/imageAssets.ts`** — Active image path registry matching `public/images/`.
+- **`src/app/globals.css`** — Color tokens, typography, and layout utilities.

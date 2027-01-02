@@ -2,45 +2,24 @@ import { imageAssets, type ImageAsset } from './imageAssets';
 
 /**
  * SINGLE EDITABLE DATA FILE for G Pullaiah University website.
- * Update text, links, stats, programs, social URLs, or news right here.
+ * Update text, links, stats, or programs right here.
  */
 
 export const siteInfo = {
   brandName: 'G Pullaiah University',
-  officialLegalName: 'G. Pullaiah College of Engineering & Technology (Autonomous)',
+  officialLegalName: 'G Pullaiah University',
   motto: 'Pioneering Innovative Education',
-  established: 2007,
-  autonomousSince: 2018,
-  address: 'Nandikotkur Road, Venkayapalli (V), Kurnool - 518 452, Andhra Pradesh, India',
-  phones: ['08518-285011', '08518-285088'],
-  mobile: '+91 9246922869',
-  email: 'info@gpcet.ac.in',
-  principalEmail: 'principal@gpcet.ac.in',
+  established: 2027,
   officialWebsite: 'https://www.gpcet.ac.in/',
-  mapQuery:
-    'G. Pullaiah College of Engineering and Technology, Nandikotkur Road, Venkayapalli, Kurnool, Andhra Pradesh 518452',
+  mapQuery: 'G Pullaiah University, Kurnool, Andhra Pradesh',
   disclosure:
-    'Website branding requested as G Pullaiah University. Officially accredited institution: G. Pullaiah College of Engineering & Technology (Autonomous), approved by AICTE, permanently affiliated to JNTUA, UGC 2(f) & 12(B) recognized, NAAC "A" Grade (CGPA 3.03).',
+    'G Pullaiah University, Kurnool, Andhra Pradesh — advancing excellence in engineering, research, and management.',
   vision:
     'To prepare professionally superior and ethically strong global manpower in technology and management to serve the nation and the world in the 21st Century.',
   mission:
     'To strive hard in training the students with the current technology and motivate them to take up research problems and innovations associated with professional, personality development programs to meet the challenges in this competitive world in an efficient manner.',
   aboutText:
-    'Established in 2007 by the Sri Sai Krishna Educational Society (founded February 15, 2006), G. Pullaiah College of Engineering & Technology (Autonomous) is a premier engineering and management campus on Kurnool–Nandikotkur Road.',
-};
-
-/**
- * Official social links — shown ONLY as floating side-bottom buttons and footer links.
- * Leave whatsappNumber blank until verified (no invented phone number).
- */
-export const socialLinks = {
-  linkedin: 'https://www.linkedin.com/company/g-pullaiah-college-of-engineering-technology/posts/',
-  youtube: 'https://www.youtube.com/@gpcetyoutube',
-  instagram: 'https://www.instagram.com/gpcetofficial/',
-  facebook: 'https://www.facebook.com/gpcetofficial',
-  x: 'https://x.com/gpcetofficial',
-  linktree: 'https://linktr.ee/GPCET',
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '',
+    'Established in 2027 in Kurnool, Andhra Pradesh, G Pullaiah University is a modern engineering, research, and management campus.',
 };
 
 export const navLinks = [
@@ -49,341 +28,264 @@ export const navLinks = [
   { label: 'Research', href: '/research' },
   { label: 'Placements', href: '/placements' },
   { label: 'Facilities', href: '/facilities' },
-  { label: 'News', href: '/news' },
   { label: 'Contact', href: '/contact' },
 ];
 
 export const statsAndBadges = [
-  { value: '2007', label: 'Established', sub: 'Autonomous since 2018' },
-  { value: '10.17', label: 'Acres Campus', sub: 'Kurnool, Andhra Pradesh' },
-  { value: 'NAAC A', label: 'Accredited', sub: 'CGPA 3.03 / 4.00' },
-  { value: '650+', label: 'Publications', sub: 'Journals & Conferences' },
-  { value: '15', label: 'Patents', sub: 'Filed & Published' },
-  { value: '1300+', label: 'Citations', sub: 'Research Impact' },
-];
-
-export const accreditations = [
-  { id: 'naac', title: 'NAAC "A" Grade', sub: 'CGPA 3.03 / 4.00', image: imageAssets.branding.accreditation.naac },
-  { id: 'nba', title: 'NBA Accredited', sub: 'Eligible UG Programs', image: imageAssets.branding.accreditation.nba },
-  { id: 'aicte', title: 'AICTE Approved', sub: 'New Delhi', image: imageAssets.branding.accreditation.aicte },
-  { id: 'ugc', title: 'UGC 2(f) & 12(B)', sub: 'Recognized Status', image: imageAssets.branding.accreditation.ugc },
-  { id: 'auto', title: 'Autonomous', sub: 'Since 2018', image: imageAssets.branding.accreditation.autonomous },
-  { id: 'jntua', title: 'JNTUA Affiliated', sub: 'Permanently Affiliated', image: imageAssets.branding.accreditation.jntua },
-];
-
-export interface Department {
-  slug: string;
-  code: string;
-  name: string;
-  shortName: string;
-  level: 'UG' | 'PG' | 'Both';
-  degreeLabel: string;
-  established?: number;
-  intake?: number | null;
-  exam: string;
-  summary: string;
-  focusAreas: string[];
-  labs: string[];
-  image: ImageAsset;
-}
-
-export const departments: Department[] = [
-  {
-    slug: 'cse',
-    code: 'CSE',
-    name: 'Computer Science and Engineering',
-    shortName: 'CSE',
-    level: 'Both',
-    degreeLabel: 'B.Tech & M.Tech',
-    established: 2007,
-    intake: 540,
-    exam: 'AP-EAPCET / AP-PGECET',
-    summary: 'Core computing foundations, algorithms, cloud systems, and full-stack software engineering.',
-    focusAreas: ['Algorithms & Software Systems', 'Cloud & DevOps', 'Cybersecurity', 'Data Management'],
-    labs: ['Data Structures Lab', 'DBMS & Big Data Lab', 'Cloud & Web Technologies Lab', 'Networks Lab'],
-    image: imageAssets.departments.cse,
-  },
-  {
-    slug: 'cse-ai',
-    code: 'CSE-AI',
-    name: 'CSE (Artificial Intelligence)',
-    shortName: 'CSE (AI)',
-    level: 'UG',
-    degreeLabel: 'B.Tech',
-    established: 2020,
-    intake: 180,
-    exam: 'AP-EAPCET',
-    summary: 'Intelligent agents, natural language processing, computer vision, and cognitive computing.',
-    focusAreas: ['Intelligent Systems', 'Natural Language Processing', 'Computer Vision', 'Ethical AI'],
-    labs: ['AI Foundations Lab', 'Python Computing Lab', 'NLP Analytics Lab'],
-    image: imageAssets.departments.cseAi,
-  },
-  {
-    slug: 'ece',
-    code: 'ECE',
-    name: 'Electronics and Communication Engineering',
-    shortName: 'ECE',
-    level: 'Both',
-    degreeLabel: 'B.Tech & M.Tech DECS',
-    established: 2007,
-    intake: 180,
-    exam: 'AP-EAPCET / AP-PGECET',
-    summary: 'Low-power VLSI design, embedded systems, wireless networks, and GNSS research.',
-    focusAreas: ['VLSI Design', 'Embedded Systems', 'Wireless Communications', 'GNSS Navigation'],
-    labs: ['Electronic Circuits Lab', 'VLSI & DSP Lab', 'Embedded Lab', 'Communications Lab'],
-    image: imageAssets.departments.ece,
-  },
-  {
-    slug: 'eee',
-    code: 'EEE',
-    name: 'Electrical and Electronics Engineering',
-    shortName: 'EEE',
-    level: 'Both',
-    degreeLabel: 'B.Tech & M.Tech EPS',
-    established: 2007,
-    intake: 60,
-    exam: 'AP-EAPCET / AP-PGECET',
-    summary: 'Electrical power systems, machines, power electronics, drives, and smart energy grids.',
-    focusAreas: ['Power Systems', 'Power Electronics', 'Control Automation', 'Renewable Energy'],
-    labs: ['Electrical Machines Lab', 'Power Electronics Lab', 'Control Systems Lab', 'Power Systems Lab'],
-    image: imageAssets.departments.eee,
-  },
-  {
-    slug: 'mechanical',
-    code: 'ME',
-    name: 'Mechanical Engineering',
-    shortName: 'Mechanical',
-    level: 'UG',
-    degreeLabel: 'B.Tech',
-    established: 2013,
-    intake: 30,
-    exam: 'AP-EAPCET',
-    summary: 'CAD/CAM modeling, CNC machining, 3D printing, thermal engineering, and manufacturing.',
-    focusAreas: ['CAD/CAM', 'CNC & Additive Mfg', 'Thermal Systems', 'Engineering Dynamics'],
-    labs: ['CAD/CAM Lab', 'CNC & 3D Printing Lab', 'Thermal Engineering Lab'],
-    image: imageAssets.departments.mechanical,
-  },
-  {
-    slug: 'civil',
-    code: 'CE',
-    name: 'Civil Engineering',
-    shortName: 'Civil',
-    level: 'UG',
-    degreeLabel: 'B.Tech',
-    established: 2011,
-    intake: 30,
-    exam: 'AP-EAPCET',
-    summary: 'Structural design, geotechnical analysis, surveying, and sustainable infrastructure.',
-    focusAreas: ['Structural Design', 'Geotechnical Engineering', 'Transportation', 'Water Resources'],
-    labs: ['Structural Testing Lab', 'Geotechnical Lab', 'Surveying Lab', 'Hydraulics Lab'],
-    image: imageAssets.departments.civil,
-  },
-  {
-    slug: 'mba',
-    code: 'MBA',
-    name: 'Master of Business Administration (MBA)',
-    shortName: 'MBA',
-    level: 'PG',
-    degreeLabel: 'MBA',
-    established: 2009,
-    intake: 60,
-    exam: 'AP-ICET',
-    summary: 'Management foundations across finance, marketing, human resources, and analytics.',
-    focusAreas: ['Finance & Banking', 'Marketing Strategy', 'Human Resources', 'Business Analytics'],
-    labs: ['Business Analytics Lab', 'Soft Skills Studio', 'Case Discussion Hall'],
-    image: imageAssets.departments.mba,
-  },
+  { value: '2027', label: 'Established', sub: 'Kurnool, Andhra Pradesh' },
+  { value: '4', label: 'Academic Schools', sub: 'Engg, Computing, Business, Sciences' },
+  { value: '20', label: 'UG Programmes', sub: '2,700 Intake Seats' },
+  { value: '16', label: 'PG Programmes', sub: '414 Intake Seats' },
+  { value: '15', label: 'Ph.D. Areas', sub: '180 Overall Intake' },
+  { value: '15.68', label: 'Acres Campus', sub: 'Modern Green Campus' },
 ];
 
 export const whyTabs = [
   {
     id: 'idea-lab',
-    label: 'AICTE IDEA Lab',
+    label: 'Innovation Labs',
     title: 'Hands-On Prototyping & Design Thinking',
     description:
-      'Equipped with 3D printers, laser cutters, IoT kits, and design software — guiding students from raw concepts to functional prototypes across every department.',
+      'Dedicated prototyping spaces equipped for 3D printing, laser fabrication, IoT development, and interdisciplinary design thinking across every school.',
     href: '/research',
-    highlights: ['3D Printers & Laser Cutters', 'IoT & Sensor Prototyping', 'Tech Gurus Mentorship'],
+    highlights: ['3D Printing & Prototyping', 'IoT & Sensor Labs', 'Project-Based Learning'],
   },
   {
     id: 'research',
-    label: 'Research & Patents',
-    title: 'Applied Research With National Impact',
+    label: 'Research Vision',
+    title: 'Interdisciplinary Doctoral & Applied Research',
     description:
-      'With 650+ publications, 15 patents, 1300+ citations, AICTE MODROBS grants, and a NavIC & Multi-GNSS station in collaboration with ISRO SAC.',
+      'Building a strong research ecosystem across 15 proposed Ph.D. specialisations in engineering, computing, sciences, humanities, and management.',
     href: '/research',
-    highlights: ['650+ Publications', '15 Patents Filed/Published', 'ISRO SAC GNSS Collaboration'],
+    highlights: ['15 Proposed Ph.D. Areas', '4 Academic Schools', 'Industry-Oriented Projects'],
   },
   {
     id: 'smart-campus',
     label: 'Smart Campus',
-    title: '20+ ICT Classrooms & Digital Library',
+    title: 'Modern Classrooms & Connected Learning',
     description:
-      'A 10.17-acre connected campus featuring lecture-capture smart classrooms, 24,500+ library volumes, IEEE/IET Electronic Library, DELNET, and NPTEL terminals.',
+      'A 15.68-acre Kurnool campus designed around ICT-enabled classrooms, digital library resources, computing laboratories, and campus-wide connectivity.',
     href: '/facilities',
-    highlights: ['20+ Smart Classrooms', '24,500+ Library Volumes', 'Campus-Wide Wi-Fi'],
+    highlights: ['ICT Smart Classrooms', 'Central & Digital Library', 'Campus-Wide Wi-Fi'],
   },
   {
     id: 'training',
     label: 'Career Readiness',
-    title: 'Year-Round Training & Placement Cell',
+    title: 'Structured Training & Placement Cell',
     description:
-      'The Career & Employability Center (CEC / PAT) delivers coding, aptitude, communication, mock interviews, and internship coordination.',
+      'A dedicated Career & Placement Cell focused on coding proficiency, aptitude, communication skills, mock interviews, and industry internships.',
     href: '/placements',
-    highlights: ['Technical & Coding Prep', 'Aptitude & Soft Skills', 'Internship Guidance'],
+    highlights: ['Technical & Coding Prep', 'Aptitude & Soft Skills', 'Internship Pathways'],
   },
   {
     id: 'clubs',
-    label: 'Student Chapters',
-    title: 'Vibrant Clubs, Sports & Campus Life',
+    label: 'Student Life',
+    title: 'Clubs, Events, Sports & Holistic Growth',
     description:
-      'Active IEEE, IEI, and ISTE student chapters, Innovatia Makers’ Forge, hackathons, cultural events, and dedicated physical education hours.',
+      'A vibrant university community fostering technical clubs, hackathons, innovation challenges, cultural festivals, and outdoor and indoor sports.',
     href: '/facilities#clubs',
-    highlights: ['IEEE, IEI & ISTE Chapters', 'Innovatia Makers’ Forge', 'Outdoor & Indoor Sports'],
+    highlights: ['Technical & Coding Clubs', 'Cultural & Arts Events', 'Outdoor & Indoor Sports'],
   },
 ];
 
 export const researchCards = [
   {
-    title: 'AICTE IDEA Lab',
-    sub: 'Design thinking, rapid prototyping & product fabrication',
-    image: imageAssets.research.ideaLab,
+    id: 'prototyping',
+    tag: 'Innovation',
+    title: 'IDEA & Prototyping Lab',
+    sub: 'Design thinking, rapid prototyping, 3D printing & product fabrication.',
   },
   {
-    title: 'Innovatia – Mechanical EV Buggy & Makers',
-    sub: 'Student engineering prototypes, IoT, drones & 3D printing',
-    image: imageAssets.research.innovation,
+    id: 'engineering',
+    tag: 'Applied Tech',
+    title: 'Engineering & Maker Projects',
+    sub: 'Hands-on student builds spanning AI, robotics, quantum systems, IoT & VLSI.',
   },
   {
-    title: '4-Star IIC Rating & Research Ecosystem',
-    sub: 'Institution’s Innovation Council (MoE) & MODROBS initiatives',
-    image: imageAssets.research.gnss,
+    id: 'doctoral',
+    tag: 'Ph.D. Vision',
+    title: 'Interdisciplinary Research Ecosystem',
+    sub: '15 proposed Ph.D. specialisations across engineering, sciences, humanities & management.',
   },
 ];
 
 export const facilitiesGrid = [
-  { title: 'ICT & ELCS Classrooms', image: imageAssets.infrastructure.classrooms },
-  { title: 'Central Library', image: imageAssets.infrastructure.library },
-  { title: 'Digital Library', image: imageAssets.infrastructure.digitalLibrary },
-  { title: 'Computer Labs', image: imageAssets.infrastructure.laboratories },
-  { title: 'Campus Transport', image: imageAssets.infrastructure.transport },
-  { title: 'Sports & Activities', image: imageAssets.infrastructure.sports },
+  { id: 'classrooms', title: 'ICT Smart Classrooms', sub: 'Digital projection & connected seating' },
+  { id: 'library', title: 'Central Library', sub: 'Curated collections & quiet reading halls' },
+  { id: 'digital-library', title: 'Digital Library', sub: 'E-resources & online learning terminals' },
+  { id: 'labs', title: 'Computing & Core Labs', sub: 'Hands-on engineering & software facilities' },
+  { id: 'transport', title: 'Campus Transport', sub: 'Scheduled student bus connectivity' },
+  { id: 'sports', title: 'Sports & Student Life', sub: 'Outdoor grounds, indoor games & clubs' },
 ];
 
-export const managementMembers = [
+export const tickerAnnouncements = [
+  { id: 'a1', category: 'Admissions', title: 'Admissions Enquiry Open for 2027–28 Academic Year', href: '/admissions' },
+  { id: 'a2', category: 'Programs', title: '20 UG (2,700 Seats) & 16 PG (414 Seats) Programmes Announced', href: '/programs' },
+  { id: 'a3', category: 'Ph.D.', title: '15 Proposed Ph.D. Areas · 180 Overall Intake (3 Years)', href: '/programs?level=PhD' },
+  { id: 'a4', category: 'Schools', title: '4 Academic Schools: Engineering, Computing, Business & Sciences', href: '/programs' },
+];
+
+/**
+ * Editable homepage testimonial slots (3 staggered cards with vector wave emblem).
+ * Replace photos in `public/images/testimonials/` and update quotes below.
+ */
+export const studentTestimonials = [
   {
-    name: 'Sri G. Pullaiah',
-    role: 'Founder & Educationalist',
-    bio: 'Visionary founder behind Sri Sai Krishna Educational Society and the institutional mission of accessible technical excellence.',
-    image: imageAssets.faculty.pullaiah,
+    id: 't1',
+    quote:
+      'Life at G Pullaiah University is supportive and inspiring, making it a welcoming place for both students and parents. Dedicated faculty and practical learning labs genuinely build skills and confidence.',
+    image: imageAssets.testimonials.student1,
   },
   {
-    name: 'Sri G. V. M. Mohan Kumar',
-    role: 'Chairman',
-    bio: 'Guides institutional growth, autonomous academic quality, and research infrastructure.',
-    image: imageAssets.faculty.chairman,
+    id: 't2',
+    quote:
+      'The structured career training and hands-on workshops helped me prepare for real-world engineering roles. Continuous mentorship and project opportunities brought out my very best.',
+    image: imageAssets.testimonials.student2,
   },
   {
-    name: 'Dr. C. Srinivasa Rao',
-    role: 'Principal',
-    bio: 'Oversees academic governance, outcome-based autonomous regulations, and faculty mentorship.',
-    image: imageAssets.faculty.principal,
+    id: 't3',
+    quote:
+      'A focused academic environment shaped my university journey. The balance between research, technical clubs, and co-curricular life encouraged me to turn creative ideas into working prototypes.',
+    image: imageAssets.testimonials.student3,
   },
 ];
 
-export interface NewsItem {
-  id: string;
-  title: string;
-  date: string;
-  category: string;
-  summary: string;
-  image?: ImageAsset;
-  tone?: 'orange' | 'blue' | 'photo';
+/**
+ * Official logos sourced from https://www.gpcet.ac.in/
+ */
+export const associatedOrganizations = [
+  { name: 'AICTE', src: '/images/organizations/aicte.png' },
+  { name: 'UGC', src: '/images/organizations/ugc.png' },
+  { name: 'NAAC', src: '/images/organizations/naac.png' },
+  { name: 'NBA', src: '/images/organizations/nba.png' },
+  { name: 'NIRF', src: '/images/organizations/nirf.png' },
+  { name: 'IEEE', src: '/images/organizations/ieee.jpeg' },
+  { name: 'AICTE IDEA Lab', src: '/images/organizations/aicte-idealab.png' },
+];
+
+export type SchoolId = 'engineering' | 'computing' | 'business' | 'sciences';
+export type ProgramLevel = 'UG' | 'PG' | 'PhD';
+
+export interface SchoolInfo {
+  id: SchoolId;
+  name: string;
+  shortName: string;
+  description: string;
+  image: ImageAsset;
 }
 
-export const newsItems: NewsItem[] = [
+export interface AcademicProgram {
+  id: string;
+  title: string;
+  degreeName: string;
+  category: string;
+  level: ProgramLevel;
+  school: SchoolId;
+  duration: string;
+  intake: number | null;
+  status?: string;
+  exam: string;
+  deptSlug?: string;
+}
+
+export const schools: SchoolInfo[] = [
   {
-    id: 'n1',
-    title: 'Admissions Open: B.Tech, M.Tech & MBA Pathways',
-    date: 'Dec 2026',
-    category: 'Admissions',
-    summary: 'APSCHE Category-A web counseling (AP-EAPCET, ECET, PGECET/GATE, ICET) & Category-B guidelines.',
-    image: imageAssets.events.event1,
-    tone: 'photo',
+    id: 'engineering',
+    name: 'School of Engineering',
+    shortName: 'Engineering',
+    description: 'Core and emerging B.Tech, M.Tech & Ph.D. programmes across Civil, ECE, EEE, Mechanical, Quantum, Robotics, VLSI, Mining & Chemical Engineering.',
+    image: imageAssets.schools.engineering,
   },
   {
-    id: 'n2',
-    title: 'AICTE IDEA Lab Prototyping & Design Thinking Workshops',
-    date: 'Dec 2026',
-    category: 'Workshops',
-    summary: 'Hands-on training in 3D printing, laser cutting, and IoT sensors at the campus IDEA Lab.',
-    tone: 'orange',
+    id: 'computing',
+    name: 'School of Computing',
+    shortName: 'Computing',
+    description: 'CSE, Artificial Intelligence, Data Science, Cyber Security, Medical Engineering, B.Sc./M.Sc. Computer Science, BCA, MCA & Ph.D.',
+    image: imageAssets.schools.computing,
   },
   {
-    id: 'n3',
-    title: 'NavIC & Multi-GNSS Research Station Highlight',
-    date: 'Nov 2026',
-    category: 'Research',
-    summary: 'Ongoing applied research in satellite navigation and ionosphere studies with ISRO SAC collaboration.',
-    tone: 'blue',
+    id: 'business',
+    name: 'School of Business',
+    shortName: 'Business',
+    description: 'Industry-ready BBA, MBA, MBA Data Analytics & Ph.D. programmes in management and business strategy.',
+    image: imageAssets.schools.business,
   },
   {
-    id: 'n4',
-    title: 'Technical Symposia, Clubs & Student Activities',
-    date: 'Nov 2026',
-    category: 'Events',
-    summary: 'Editable event slot for IEEE, IEI, ISTE chapter events and annual cultural/sports meets.',
-    image: imageAssets.events.event2,
-    tone: 'photo',
-  },
-  {
-    id: 'n5',
-    title: 'Academic Calendar & Examination Circulars',
-    date: 'Nov 2026',
-    category: 'Academics',
-    summary: 'Official notices and autonomous examination timetables updated here.',
-    tone: 'blue',
-  },
-  {
-    id: 'n6',
-    title: 'Campus Placements & Career Training Updates',
-    date: 'Oct 2026',
-    category: 'Placements',
-    summary: '550+ placements in 2025–26 with top offers up to 25 LPA across IT, AI, and core engineering.',
-    tone: 'orange',
+    id: 'sciences',
+    name: 'School of Sciences & Humanities',
+    shortName: 'Sciences & Humanities',
+    description: 'Biotechnology, Mathematics, Physics, Chemistry, English & Economics across UG, PG & Ph.D. pathways.',
+    image: imageAssets.schools.sciences,
   },
 ];
 
-export const placementHighlights = [
-  { value: '25 LPA', label: 'Highest Package', sub: 'Catalog · 2025–26', accent: 'border-brand-blue' },
-  { value: '550+', label: 'Placements in 2025–26', sub: 'Official GPCET Record', accent: 'border-brand-orange' },
-  { value: '83%', label: 'Placement Rate', sub: '2025–26 Academic Year', accent: 'border-brand-gold' },
-  { value: '+10%', label: '6-Year Growth', sub: '73% (2020–21) → 83%', accent: 'border-brand-navy' },
-];
+export const programCatalog: AcademicProgram[] = [
+  // === 1A. UG - B.Tech (16 Courses | 2,400 Seats) ===
+  { id: 'ug-btech-biotech', title: 'B.Tech - Biotechnology', degreeName: 'Bachelor of Technology (B.Tech)', category: 'Engineering & Technology', level: 'UG', school: 'sciences', duration: '4 Years', intake: 60, exam: 'AP-EAPCET' },
+  { id: 'ug-btech-civil', title: 'B.Tech - Civil Engineering', degreeName: 'Bachelor of Technology (B.Tech)', category: 'Engineering & Technology', level: 'UG', school: 'engineering', duration: '4 Years', intake: 60, exam: 'AP-EAPCET', deptSlug: 'civil' },
+  { id: 'ug-btech-cse', title: 'B.Tech - Computer Science and Engineering', degreeName: 'Bachelor of Technology (B.Tech)', category: 'Engineering & Technology', level: 'UG', school: 'computing', duration: '4 Years', intake: 900, exam: 'AP-EAPCET', deptSlug: 'cse' },
+  { id: 'ug-btech-cse-ai', title: 'B.Tech - CSE (Artificial Intelligence)', degreeName: 'Bachelor of Technology (B.Tech)', category: 'Engineering & Technology', level: 'UG', school: 'computing', duration: '4 Years', intake: 360, exam: 'AP-EAPCET', deptSlug: 'cse-ai' },
+  { id: 'ug-btech-cse-ds', title: 'B.Tech - CSE (Data Science)', degreeName: 'Bachelor of Technology (B.Tech)', category: 'Engineering & Technology', level: 'UG', school: 'computing', duration: '4 Years', intake: 60, exam: 'AP-EAPCET' },
+  { id: 'ug-btech-csme', title: 'B.Tech - Computer Science and Medical Engineering', degreeName: 'Bachelor of Technology (B.Tech)', category: 'Engineering & Technology', level: 'UG', school: 'computing', duration: '4 Years', intake: 60, exam: 'AP-EAPCET' },
+  { id: 'ug-btech-cse-cs', title: 'B.Tech - CSE (Cyber Security)', degreeName: 'Bachelor of Technology (B.Tech)', category: 'Engineering & Technology', level: 'UG', school: 'computing', duration: '4 Years', intake: 60, exam: 'AP-EAPCET' },
+  { id: 'ug-btech-cse-aiml', title: 'B.Tech - CSE (Artificial Intelligence and Machine Learning)', degreeName: 'Bachelor of Technology (B.Tech)', category: 'Engineering & Technology', level: 'UG', school: 'computing', duration: '4 Years', intake: 60, exam: 'AP-EAPCET' },
+  { id: 'ug-btech-quantum', title: 'B.Tech - Quantum Engineering', degreeName: 'Bachelor of Technology (B.Tech)', category: 'Engineering & Technology', level: 'UG', school: 'engineering', duration: '4 Years', intake: 60, exam: 'AP-EAPCET' },
+  { id: 'ug-btech-ece', title: 'B.Tech - Electronics and Communication Engineering', degreeName: 'Bachelor of Technology (B.Tech)', category: 'Engineering & Technology', level: 'UG', school: 'engineering', duration: '4 Years', intake: 360, exam: 'AP-EAPCET', deptSlug: 'ece' },
+  { id: 'ug-btech-vlsi', title: 'B.Tech - Electronics Engineering (VLSI Design and Technology)', degreeName: 'Bachelor of Technology (B.Tech)', category: 'Engineering & Technology', level: 'UG', school: 'engineering', duration: '4 Years', intake: 60, exam: 'AP-EAPCET', deptSlug: 'ece' },
+  { id: 'ug-btech-ec', title: 'B.Tech - Electronics and Computer Engineering', degreeName: 'Bachelor of Technology (B.Tech)', category: 'Engineering & Technology', level: 'UG', school: 'engineering', duration: '4 Years', intake: 60, exam: 'AP-EAPCET', deptSlug: 'ece' },
+  { id: 'ug-btech-eee', title: 'B.Tech - Electrical and Electronics Engineering', degreeName: 'Bachelor of Technology (B.Tech)', category: 'Engineering & Technology', level: 'UG', school: 'engineering', duration: '4 Years', intake: 60, exam: 'AP-EAPCET', deptSlug: 'eee' },
+  { id: 'ug-btech-me', title: 'B.Tech - Mechanical Engineering', degreeName: 'Bachelor of Technology (B.Tech)', category: 'Engineering & Technology', level: 'UG', school: 'engineering', duration: '4 Years', intake: 60, exam: 'AP-EAPCET', deptSlug: 'mechanical' },
+  { id: 'ug-btech-robotics', title: 'B.Tech - Robotics and Artificial Intelligence', degreeName: 'Bachelor of Technology (B.Tech)', category: 'Engineering & Technology', level: 'UG', school: 'engineering', duration: '4 Years', intake: 60, exam: 'AP-EAPCET' },
+  { id: 'ug-btech-mining', title: 'B.Tech - Mining Engineering', degreeName: 'Bachelor of Technology (B.Tech)', category: 'Engineering & Technology', level: 'UG', school: 'engineering', duration: '4 Years', intake: 60, exam: 'AP-EAPCET' },
 
-export const placementTrend = [
-  { year: '2020-21', pct: 73 },
-  { year: '2021-22', pct: 75 },
-  { year: '2022-23', pct: 76 },
-  { year: '2023-24', pct: 81 },
-  { year: '2024-25', pct: 82 },
-  { year: '2025-26', pct: 83 },
-];
+  // === 1B. UG - Science & Humanities (2 Courses | 120 Seats) ===
+  { id: 'ug-bsc-cs', title: 'B.Sc. - Computer Science', degreeName: 'Bachelor of Science (B.Sc.)', category: 'Science & Humanities', level: 'UG', school: 'computing', duration: '3 Years', intake: 60, exam: 'Merit / University Norms' },
+  { id: 'ug-bsc-mpc', title: 'B.Sc. - Mathematics, Physics, Chemistry', degreeName: 'Bachelor of Science (B.Sc.)', category: 'Science & Humanities', level: 'UG', school: 'sciences', duration: '3 Years', intake: 60, exam: 'Merit / University Norms' },
 
-export const placementTrailblazers = [
-  { name: 'G. Sainath Reddy', package: '25 LPA', company: 'Catalog', image: imageAssets.placements.student1 },
-  { name: 'A. Ram Vamshi', package: '11.45 LPA', company: 'Omneky', image: imageAssets.placements.student2 },
-  { name: 'Y. Bhumika', package: '11 LPA', company: 'Mahindra', image: imageAssets.placements.student3 },
-  { name: 'K. Waseem', package: '10 LPA', company: 'Springworks', image: imageAssets.placements.student4 },
-  { name: 'Kamatam Pujitha', package: '10 LPA', company: 'Skillsoft', image: imageAssets.placements.student5 },
-  { name: 'P. Lakshmi Sravya', package: '10 LPA', company: 'Springworks', image: imageAssets.placements.student6 },
-];
+  // === 1C. UG - Computer Applications (1 Course | 60 Seats) ===
+  { id: 'ug-bca', title: 'BCA - Bachelor of Computer Applications', degreeName: 'Bachelor of Computer Applications (BCA)', category: 'Computer Applications', level: 'UG', school: 'computing', duration: '3 Years', intake: 60, exam: 'Merit / University Norms' },
 
-export const busRoutes = [
-  'Old Bus Stand',
-  'Prakash Nagar',
-  'C-Camp',
-  'Santhosh Nagar',
-  'Sitaram Nagar',
-  'Kallur Estate',
+  // === 1D. UG - Management (1 Course | 120 Seats) ===
+  { id: 'ug-bba', title: 'BBA - Bachelor of Business Administration', degreeName: 'Bachelor of Business Administration (BBA)', category: 'Management', level: 'UG', school: 'business', duration: '3 Years', intake: 120, exam: 'Merit / University Norms' },
+
+  // === 2A. PG - M.Tech (9 Courses | 162 Seats) ===
+  { id: 'pg-mtech-biotech', title: 'M.Tech - Biotechnology', degreeName: 'Master of Technology (M.Tech)', category: 'Engineering & Technology', level: 'PG', school: 'sciences', duration: '2 Years', intake: 18, exam: 'AP-PGECET / GATE' },
+  { id: 'pg-mtech-struct', title: 'M.Tech - Structural Engineering', degreeName: 'Master of Technology (M.Tech)', category: 'Engineering & Technology', level: 'PG', school: 'engineering', duration: '2 Years', intake: 18, exam: 'AP-PGECET / GATE', deptSlug: 'civil' },
+  { id: 'pg-mtech-cse', title: 'M.Tech - Computer Science and Engineering', degreeName: 'Master of Technology (M.Tech)', category: 'Engineering & Technology', level: 'PG', school: 'computing', duration: '2 Years', intake: 18, exam: 'AP-PGECET / GATE', deptSlug: 'cse' },
+  { id: 'pg-mtech-ai', title: 'M.Tech - Artificial Intelligence', degreeName: 'Master of Technology (M.Tech)', category: 'Engineering & Technology', level: 'PG', school: 'computing', duration: '2 Years', intake: 18, exam: 'AP-PGECET / GATE', deptSlug: 'cse-ai' },
+  { id: 'pg-mtech-quantum', title: 'M.Tech - Quantum Engineering', degreeName: 'Master of Technology (M.Tech)', category: 'Engineering & Technology', level: 'PG', school: 'engineering', duration: '2 Years', intake: 18, exam: 'AP-PGECET / GATE' },
+  { id: 'pg-mtech-vlsi', title: 'M.Tech - VLSI', degreeName: 'Master of Technology (M.Tech)', category: 'Engineering & Technology', level: 'PG', school: 'engineering', duration: '2 Years', intake: 18, exam: 'AP-PGECET / GATE', deptSlug: 'ece' },
+  { id: 'pg-mtech-wireless', title: 'M.Tech - Electronics and Communication (Wireless Communication Technology)', degreeName: 'Master of Technology (M.Tech)', category: 'Engineering & Technology', level: 'PG', school: 'engineering', duration: '2 Years', intake: 18, exam: 'AP-PGECET / GATE', deptSlug: 'ece' },
+  { id: 'pg-mtech-eps', title: 'M.Tech - Electrical Power Systems', degreeName: 'Master of Technology (M.Tech)', category: 'Engineering & Technology', level: 'PG', school: 'engineering', duration: '2 Years', intake: 18, exam: 'AP-PGECET / GATE', deptSlug: 'eee' },
+  { id: 'pg-mtech-md', title: 'M.Tech - Machine Design', degreeName: 'Master of Technology (M.Tech)', category: 'Engineering & Technology', level: 'PG', school: 'engineering', duration: '2 Years', intake: 18, exam: 'AP-PGECET / GATE', deptSlug: 'mechanical' },
+
+  // === 2B. PG - Science & Humanities (4 Courses | 72 Seats) ===
+  { id: 'pg-msc-cs', title: 'M.Sc. - Computer Science', degreeName: 'Master of Science (M.Sc.)', category: 'Science & Humanities', level: 'PG', school: 'computing', duration: '2 Years', intake: 18, exam: 'Merit / University Norms' },
+  { id: 'pg-msc-chem', title: 'M.Sc. - Chemistry', degreeName: 'Master of Science (M.Sc.)', category: 'Science & Humanities', level: 'PG', school: 'sciences', duration: '2 Years', intake: 18, exam: 'Merit / University Norms' },
+  { id: 'pg-ma-eng', title: 'M.A. - English', degreeName: 'Master of Arts (M.A.)', category: 'Science & Humanities', level: 'PG', school: 'sciences', duration: '2 Years', intake: 18, exam: 'Merit / University Norms' },
+  { id: 'pg-ma-econ', title: 'M.A. - Economics', degreeName: 'Master of Arts (M.A.)', category: 'Science & Humanities', level: 'PG', school: 'sciences', duration: '2 Years', intake: 18, exam: 'Merit / University Norms' },
+
+  // === 2C. PG - Computer Applications (1 Course | 60 Seats) ===
+  { id: 'pg-mca', title: 'MCA - Master of Computer Applications', degreeName: 'Master of Computer Applications (MCA)', category: 'Computer Applications', level: 'PG', school: 'computing', duration: '2 Years', intake: 60, exam: 'AP-ICET' },
+
+  // === 2D. PG - Management (2 Courses | 120 Seats) ===
+  { id: 'pg-mba', title: 'MBA - Master of Business Administration', degreeName: 'Master of Business Administration (MBA)', category: 'Management', level: 'PG', school: 'business', duration: '2 Years', intake: 60, exam: 'AP-ICET', deptSlug: 'mba' },
+  { id: 'pg-mba-da', title: 'MBA - Data Analytics', degreeName: 'Master of Business Administration (MBA)', category: 'Management', level: 'PG', school: 'business', duration: '2 Years', intake: 60, exam: 'AP-ICET', deptSlug: 'mba' },
+
+  // === 3. Ph.D. Programmes (15 Proposed Specialisations | 180 Overall Intake | 3 Years) ===
+  { id: 'phd-biotech', title: 'Ph.D. - Biotechnology', degreeName: 'Doctor of Philosophy (Ph.D.)', category: 'Doctoral Research', level: 'PhD', school: 'sciences', duration: '3 Years', intake: null, status: 'Proposed Specialisation', exam: 'Research Entrance / Interview' },
+  { id: 'phd-chemical', title: 'Ph.D. - Chemical Engineering', degreeName: 'Doctor of Philosophy (Ph.D.)', category: 'Doctoral Research', level: 'PhD', school: 'engineering', duration: '3 Years', intake: null, status: 'Proposed Specialisation', exam: 'Research Entrance / Interview' },
+  { id: 'phd-civil', title: 'Ph.D. - Civil Engineering', degreeName: 'Doctor of Philosophy (Ph.D.)', category: 'Doctoral Research', level: 'PhD', school: 'engineering', duration: '3 Years', intake: null, status: 'Proposed Specialisation', exam: 'Research Entrance / Interview', deptSlug: 'civil' },
+  { id: 'phd-cse', title: 'Ph.D. - Computer Science and Engineering', degreeName: 'Doctor of Philosophy (Ph.D.)', category: 'Doctoral Research', level: 'PhD', school: 'computing', duration: '3 Years', intake: null, status: 'Proposed Specialisation', exam: 'Research Entrance / Interview', deptSlug: 'cse' },
+  { id: 'phd-ece', title: 'Ph.D. - Electronics and Communication Engineering', degreeName: 'Doctor of Philosophy (Ph.D.)', category: 'Doctoral Research', level: 'PhD', school: 'engineering', duration: '3 Years', intake: null, status: 'Proposed Specialisation', exam: 'Research Entrance / Interview', deptSlug: 'ece' },
+  { id: 'phd-eee', title: 'Ph.D. - Electrical and Electronics Engineering', degreeName: 'Doctor of Philosophy (Ph.D.)', category: 'Doctoral Research', level: 'PhD', school: 'engineering', duration: '3 Years', intake: null, status: 'Proposed Specialisation', exam: 'Research Entrance / Interview', deptSlug: 'eee' },
+  { id: 'phd-me', title: 'Ph.D. - Mechanical Engineering', degreeName: 'Doctor of Philosophy (Ph.D.)', category: 'Doctoral Research', level: 'PhD', school: 'engineering', duration: '3 Years', intake: null, status: 'Proposed Specialisation', exam: 'Research Entrance / Interview', deptSlug: 'mechanical' },
+  { id: 'phd-ca', title: 'Ph.D. - Computer Applications', degreeName: 'Doctor of Philosophy (Ph.D.)', category: 'Doctoral Research', level: 'PhD', school: 'computing', duration: '3 Years', intake: null, status: 'Proposed Specialisation', exam: 'Research Entrance / Interview' },
+  { id: 'phd-mgmt', title: 'Ph.D. - Management', degreeName: 'Doctor of Philosophy (Ph.D.)', category: 'Doctoral Research', level: 'PhD', school: 'business', duration: '3 Years', intake: null, status: 'Proposed Specialisation', exam: 'Research Entrance / Interview', deptSlug: 'mba' },
+  { id: 'phd-maths', title: 'Ph.D. - Mathematics', degreeName: 'Doctor of Philosophy (Ph.D.)', category: 'Doctoral Research', level: 'PhD', school: 'sciences', duration: '3 Years', intake: null, status: 'Proposed Specialisation', exam: 'Research Entrance / Interview' },
+  { id: 'phd-physics', title: 'Ph.D. - Physics', degreeName: 'Doctor of Philosophy (Ph.D.)', category: 'Doctoral Research', level: 'PhD', school: 'sciences', duration: '3 Years', intake: null, status: 'Proposed Specialisation', exam: 'Research Entrance / Interview' },
+  { id: 'phd-chem', title: 'Ph.D. - Chemistry', degreeName: 'Doctor of Philosophy (Ph.D.)', category: 'Doctoral Research', level: 'PhD', school: 'sciences', duration: '3 Years', intake: null, status: 'Proposed Specialisation', exam: 'Research Entrance / Interview' },
+  { id: 'phd-eng', title: 'Ph.D. - English', degreeName: 'Doctor of Philosophy (Ph.D.)', category: 'Doctoral Research', level: 'PhD', school: 'sciences', duration: '3 Years', intake: null, status: 'Proposed Specialisation', exam: 'Research Entrance / Interview' },
+  { id: 'phd-econ', title: 'Ph.D. - Economics', degreeName: 'Doctor of Philosophy (Ph.D.)', category: 'Doctoral Research', level: 'PhD', school: 'sciences', duration: '3 Years', intake: null, status: 'Proposed Specialisation', exam: 'Research Entrance / Interview' },
+  { id: 'phd-mining', title: 'Ph.D. - Mining Engineering', degreeName: 'Doctor of Philosophy (Ph.D.)', category: 'Doctoral Research', level: 'PhD', school: 'engineering', duration: '3 Years', intake: null, status: 'Proposed Specialisation', exam: 'Research Entrance / Interview' },
 ];

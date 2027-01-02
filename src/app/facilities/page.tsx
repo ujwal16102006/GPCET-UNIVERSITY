@@ -1,18 +1,16 @@
 import type { Metadata } from 'next';
-import { imageAssets } from '@/data/imageAssets';
-import { busRoutes } from '@/data/siteData';
+import { BookOpen, Building2, Coffee, Cpu, Globe, Monitor } from 'lucide-react';
 import { PageBanner } from '@/components/common/PageBanner';
-import { BrandImage } from '@/components/common/BrandImage';
 
 export const metadata: Metadata = { title: 'Facilities & Campus Life' };
 
 const facilities = [
-  { title: 'Smart Classrooms', text: '20+ ICT classrooms with audiovisual projection and lecture capture.', image: imageAssets.infrastructure.classrooms },
-  { title: 'Central Library', text: '24,500+ textbooks, reference titles, and print journals.', image: imageAssets.infrastructure.library },
-  { title: 'Digital Library', text: 'IEEE/IET Electronic Library (IEL), DELNET & NPTEL terminals.', image: imageAssets.infrastructure.digitalLibrary },
-  { title: 'Laboratories', text: 'Departmental computing, VLSI, CNC, 3D printing & IoT labs.', image: imageAssets.infrastructure.laboratories },
-  { title: 'Auditorium & Seminar Halls', text: 'Venues for conferences, guest lectures & cultural programs.', image: imageAssets.infrastructure.auditorium },
-  { title: 'Cafeteria & Wi-Fi', text: 'Hygienic student dining & campus-wide IT networking.', image: imageAssets.infrastructure.cafeteria },
+  { title: 'Smart Classrooms', text: 'ICT-enabled classrooms with audiovisual projection and modern seating.', icon: Monitor },
+  { title: 'Central Library', text: 'Textbooks, reference collections, periodicals, and quiet reading spaces.', icon: BookOpen },
+  { title: 'Digital Library', text: 'Online journals, e-learning terminals, and digital academic archives.', icon: Globe },
+  { title: 'Laboratories', text: 'Dedicated computing, electronics, robotics, mechanical, civil & science labs.', icon: Cpu },
+  { title: 'Auditorium & Seminar Halls', text: 'Modern venues for lectures, conferences & campus activities.', icon: Building2 },
+  { title: 'Cafeteria & Wi-Fi', text: 'Student dining spaces & campus-wide digital connectivity.', icon: Coffee },
 ];
 
 export default function FacilitiesPage() {
@@ -20,59 +18,62 @@ export default function FacilitiesPage() {
     <>
       <PageBanner
         title="Facilities & Campus Life"
-        description="Everything across our 10.17-acre Kurnool campus — classrooms, libraries, labs, hostel, buses, clubs & sports."
+        description="Modern academic, residential, and student life infrastructure across our 15.68-acre Kurnool campus."
         breadcrumb="Facilities"
       />
 
-      <section className="bg-white py-14">
-        <div className="page-wrap space-y-14">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {facilities.map((f) => (
-              <div key={f.title} className="bg-surface">
-                <div className="relative aspect-[3/2]">
-                  <BrandImage asset={f.image} fill />
+      <section className="bg-surface py-10 md:py-12">
+        <div className="page-wrap space-y-8">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {facilities.map((f) => {
+              const Icon = f.icon;
+              return (
+                <div key={f.title} className="inst-card overflow-hidden">
+                  <div className="tri-bar" aria-hidden="true" />
+                  <div className="p-5">
+                    <div className="flex h-9 w-9 items-center justify-center bg-surface text-brand-blue">
+                      <Icon className="h-4 w-4" />
+                    </div>
+                    <h2 className="mt-3 text-[14.5px] font-medium text-brand-blue">{f.title}</h2>
+                    <p className="mt-1 text-[11.5px] leading-[1.55] text-neutral-600">{f.text}</p>
+                  </div>
                 </div>
-                <div className="p-5">
-                  <h2 className="text-lg font-medium text-brand-blue">{f.title}</h2>
-                  <p className="mt-1 text-sm text-neutral-600">{f.text}</p>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
-          <div id="hostel" className="grid gap-8 bg-surface p-8 md:grid-cols-2 scroll-mt-24">
-            <div>
-              <h2 className="text-2xl font-medium text-brand-blue">Hostel Facility</h2>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-700">
-                On-campus secure hostel accommodation is primarily structured for female students with Wi-Fi, 24/7 power backup, and mess facilities. Nearby off-campus PGs/hostels are available for male students.
-              </p>
+          <div id="hostel" className="grid gap-5 scroll-mt-24 md:grid-cols-2">
+            <div className="inst-card overflow-hidden">
+              <div className="tri-bar" aria-hidden="true" />
+              <div className="p-6">
+                <h2 className="text-[19px] font-medium text-brand-blue">Hostel Facility</h2>
+                <p className="mt-2 text-[12px] leading-[1.6] text-neutral-700">
+                  Secure residential accommodation planned with Wi-Fi connectivity, power backup, study areas, and hygienic dining. Detailed hostel guidelines will be released ahead of the 2027–28 academic year.
+                </p>
+              </div>
             </div>
-            <div>
-              <h2 className="text-2xl font-medium text-brand-blue">Transportation Routes</h2>
-              <p className="mt-2 text-sm text-neutral-700">
-                Daily college bus connectivity across Kurnool:
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {busRoutes.map((r) => (
-                  <span key={r} className="bg-white px-3 py-1.5 text-xs font-medium text-brand-navy border border-border-light">
-                    {r}
-                  </span>
-                ))}
+            <div className="inst-card overflow-hidden">
+              <div className="tri-bar" aria-hidden="true" />
+              <div className="p-6">
+                <h2 className="text-[19px] font-medium text-brand-blue">Transportation</h2>
+                <p className="mt-2 text-[12px] leading-[1.6] text-neutral-700">
+                  Dedicated campus bus connectivity serving Kurnool city and surrounding areas. Exact route schedules and boarding stops will be published prior to the 2027–28 session.
+                </p>
               </div>
             </div>
           </div>
 
-          <div id="clubs" className="grid gap-6 md:grid-cols-2 scroll-mt-24">
-            <div className="bg-brand-blue p-8 text-white">
-              <h2 className="text-2xl font-medium">Student Clubs &amp; Chapters</h2>
-              <p className="mt-2 text-sm leading-relaxed text-blue-50">
-                IEEE, IEI &amp; ISTE professional chapters, coding &amp; AI study groups, Innovatia Makers’ Forge, hackathons, and annual cultural events.
+          <div id="clubs" className="grid gap-5 scroll-mt-24 md:grid-cols-2">
+            <div className="bg-brand-blue p-6 text-white">
+              <h2 className="text-[19px] font-medium">Student Clubs &amp; Activities</h2>
+              <p className="mt-2 text-[12px] leading-[1.6] text-blue-50">
+                Technical &amp; coding clubs, AI &amp; robotics study groups, maker communities, hackathons, and annual cultural events.
               </p>
             </div>
-            <div className="bg-brand-orange p-8 text-white">
-              <h2 className="text-2xl font-medium">Sports &amp; Athletics</h2>
-              <p className="mt-2 text-sm leading-relaxed text-orange-50">
-                Dedicated sports hours with outdoor playfields, indoor games provisions, and annual inter-collegiate meets.
+            <div className="bg-brand-orange p-6 text-white">
+              <h2 className="text-[19px] font-medium">Sports &amp; Athletics</h2>
+              <p className="mt-2 text-[12px] leading-[1.6] text-orange-50">
+                Dedicated sports hours with outdoor playfields, indoor games provisions, and inter-university athletic events.
               </p>
             </div>
           </div>

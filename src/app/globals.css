@@ -23,13 +23,16 @@
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     background-color: var(--color-surface);
     color: #1a1a1a;
     font-family: var(--font-body);
-    overflow-x: hidden;
+    font-size: 13px;
+    line-height: 1.55;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, nav, button {
@@ -212,9 +215,10 @@
   .inst-card { transform: none !important; transition: none !important; }
 }
 
+/* Compact editorial containers matched to Aditya University's 1440px proportions */
 .page-wrap {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1020px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1rem;
@@ -226,12 +230,111 @@
 }
 
 @media (min-width: 1024px) {
-  .page-wrap { padding-left: 2.5rem; padding-right: 2.5rem; }
+  .page-wrap { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+
+/* Slightly wider fluid frame matching Aditya's header & Programs block (~1150px at 1440px) */
+.page-wrap-wide {
+  width: 100%;
+  max-width: 1170px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .page-wrap-wide { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+
+@media (min-width: 1024px) {
+  .page-wrap-wide { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+
+/* Compact sharp editorial button matching Aditya's .theme_btn */
+.btn-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1.05rem;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  border-radius: 0;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-theme:hover {
+  transform: translateY(-1px);
+}
+
+.btn-theme:active {
+  transform: translateY(0);
+}
+
+/* Vertical 4-color accent bar matching Aditya's left/right card strips */
+.four-color-bar-v {
+  width: 5px;
+  flex-shrink: 0;
+  background: linear-gradient(
+    to bottom,
+    #0b5299 0% 25%,
+    #cf6c38 25% 50%,
+    #be9337 50% 75%,
+    #0b233b 75% 100%
+  );
+}
+
+/* Signature 3-color top card accent matching Aditya University */
+.tri-bar {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    #0b233b 0% 24%,
+    #cf6c38 24% 48%,
+    #be9337 48% 100%
+  );
+}
+
+/* Signature 3-color vertical left accent (Happenings tiles) */
+.tri-bar-v {
+  width: 4px;
+  flex-shrink: 0;
+  background: linear-gradient(
+    to bottom,
+    #0b5299 0% 34%,
+    #cf6c38 34% 67%,
+    #be9337 67% 100%
+  );
+}
+
+/* Smooth dropdown entrance */
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-panel {
+  animation: dropdown-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* 4-color accent bar matching Aditya University hero bottom edge */
 .four-color-bar {
-  height: 6px;
+  height: 4px;
   width: 100%;
   background: linear-gradient(
     to right,

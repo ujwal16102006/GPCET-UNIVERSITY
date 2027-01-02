@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Search, X } from 'lucide-react';
-import { departments, newsItems, navLinks } from '@/data/siteData';
+import { navLinks, programCatalog } from '@/data/siteData';
 
 export function SearchModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [query, setQuery] = useState('');
@@ -13,8 +13,11 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
     () => [
       ...navLinks.map((n) => ({ title: n.label, sub: 'Page', href: n.href })),
       { title: 'Admissions', sub: 'Apply / EAPCET / ICET / PGECET', href: '/admissions' },
-      ...departments.map((d) => ({ title: d.name, sub: d.degreeLabel, href: `/departments/${d.slug}` })),
-      ...newsItems.map((n) => ({ title: n.title, sub: n.category, href: '/news' })),
+      ...programCatalog.map((p) => ({
+        title: p.title,
+        sub: `${p.degreeName} · ${p.duration}`,
+        href: `/programs?level=${p.level}&q=${encodeURIComponent(p.title.split(' - ')[1] ?? p.title)}`,
+      })),
     ],
     []
   );
@@ -47,36 +50,37 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
       onClick={onClose}
     >
       <div
-        className="hero-enter w-full max-w-xl bg-white border border-border-light shadow-2xl"
+        className="hero-enter w-full max-w-lg bg-white border border-border-light shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-border-light px-4 py-3">
-          <Search className="h-4 w-4 text-brand-blue" />
+        <div className="tri-bar" aria-hidden="true" />
+        <div className="flex items-center gap-2.5 border-b border-border-light px-3.5 py-2.5">
+          <Search className="h-3.5 w-3.5 text-brand-blue" />
           <input
             ref={inputRef}
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search programs, departments, news..."
-            className="w-full text-sm focus:outline-none"
+            placeholder="Search programs, departments..."
+            className="w-full text-[12.5px] focus:outline-none"
           />
           <button type="button" onClick={onClose} aria-label="Close search">
-            <X className="h-5 w-5 text-neutral-500 hover:text-brand-blue" />
+            <X className="h-4 w-4 text-neutral-500 hover:text-brand-blue" />
           </button>
         </div>
-        <ul className="max-h-80 overflow-y-auto divide-y divide-neutral-100">
+        <ul className="max-h-72 overflow-y-auto divide-y divide-neutral-100">
           {matches.map((m) => (
             <li key={`${m.href}-${m.title}`}>
               <Link
                 href={m.href}
                 onClick={onClose}
-                className="flex items-center justify-between px-4 py-3 text-sm hover:bg-surface"
+                className="flex items-center justify-between px-3.5 py-2.5 text-[12px] hover:bg-surface"
               >
                 <div>
                   <p className="font-medium text-brand-blue">{m.title}</p>
-                  <p className="text-xs text-neutral-500">{m.sub}</p>
+                  <p className="text-[10.5px] text-neutral-500">{m.sub}</p>
                 </div>
-                <ArrowRight className="h-4 w-4 text-neutral-400" />
+                <ArrowRight className="h-3.5 w-3.5 text-neutral-400" />
               </Link>
             </li>
           ))}

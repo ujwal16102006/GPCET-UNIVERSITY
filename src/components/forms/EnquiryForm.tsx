@@ -32,7 +32,7 @@ export function EnquiryForm() {
         setForm({ name: '', email: '', phone: '', program: 'B.Tech', message: '' });
       }
     } catch {
-      setError('Network error. Please email info@gpcet.ac.in directly.');
+      setError('Network error. Please try submitting again shortly.');
     } finally {
       setLoading(false);
     }
@@ -58,11 +58,11 @@ export function EnquiryForm() {
   }
 
   const inputCls =
-    'w-full border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 focus:border-brand-blue focus:outline-none';
+    'w-full border border-neutral-300 bg-white px-3 py-2 text-[12px] text-neutral-900 focus:border-brand-blue focus:outline-none';
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="space-y-3.5">
+      <div className="grid gap-3.5 sm:grid-cols-2">
         <input
           id="enq-name"
           name="name"
@@ -121,7 +121,7 @@ export function EnquiryForm() {
       <button
         type="submit"
         disabled={loading}
-        className="bg-brand-blue px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-blue-dark disabled:opacity-60"
+        className="btn-theme bg-brand-blue text-white hover:bg-brand-blue-dark disabled:opacity-60"
       >
         {loading ? 'Submitting...' : 'Submit Enquiry'}
       </button>

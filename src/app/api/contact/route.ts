@@ -36,7 +36,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       ok: true,
       referenceId: refId,
-      message: `Thank you, ${name}. Your enquiry has been validated and recorded (Ref: ${refId}). Connect an email/CRM backend in src/app/api/contact/route.ts for live dispatch, or reach info@gpcet.ac.in directly.`,
+      message: `Thank you, ${name}. Your enquiry has been validated and recorded (Ref: ${refId}).`,
     });
   } catch {
     return NextResponse.json(

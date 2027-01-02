@@ -14,48 +14,30 @@ export default function ContactPage() {
     <>
       <PageBanner
         title="Contact Us"
-        description={siteInfo.address}
+        description="Submit your enquiry for admissions, academics, placements, or general queries."
         breadcrumb="Contact"
       />
 
-      <section id="enquiry" className="bg-white py-14">
-        <div className="page-wrap grid gap-10 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-5">
-            <div className="bg-surface p-7 space-y-4 text-sm text-neutral-700">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-brand-orange">Address</p>
-                <p className="mt-1 text-brand-navy font-medium">{siteInfo.address}</p>
-              </div>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-brand-orange">Phone</p>
-                <p className="mt-1">{siteInfo.phones.join(' · ')}</p>
-                <p>Mobile: {siteInfo.mobile}</p>
-              </div>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-brand-orange">Email</p>
-                <p className="mt-1">
-                  <a href={`mailto:${siteInfo.email}`} className="text-brand-blue hover:underline">{siteInfo.email}</a>
-                </p>
-                <p>
-                  <a href={`mailto:${siteInfo.principalEmail}`} className="text-brand-blue hover:underline">{siteInfo.principalEmail}</a>
-                </p>
-              </div>
-            </div>
-
+      <section id="enquiry" className="bg-surface py-10 scroll-mt-24 md:py-12">
+        <div className="page-wrap grid gap-7 lg:grid-cols-12">
+          <div className="lg:col-span-5">
             <iframe
               src={mapSrc}
               title="Campus Location Map"
               loading="lazy"
-              className="h-64 w-full border border-border-light"
+              className="h-full min-h-[280px] w-full border border-border-light bg-white"
             />
           </div>
 
-          <div className="bg-surface p-8 lg:col-span-7">
-            <h2 className="text-2xl font-medium text-brand-blue">Send an Enquiry</h2>
-            <p className="mt-1 mb-6 text-sm text-neutral-600">
-              Reach out for admissions, academics, placements, or general queries.
-            </p>
-            <EnquiryForm />
+          <div className="inst-card overflow-hidden lg:col-span-7">
+            <div className="tri-bar" aria-hidden="true" />
+            <div className="p-6">
+              <h2 className="text-[20px] font-medium text-brand-blue">Send an Enquiry</h2>
+              <p className="mt-1 mb-5 text-[12px] text-neutral-600">
+                Reach out for admissions, academics, placements, or general queries.
+              </p>
+              <EnquiryForm />
+            </div>
           </div>
         </div>
       </section>

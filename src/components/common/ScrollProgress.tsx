@@ -32,7 +32,7 @@ export function ScrollProgress() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[60] h-[3px] w-full bg-transparent"
+      className="pointer-events-none fixed left-0 top-0 z-[60] h-[2px] w-full bg-transparent"
     >
       <div
         className="h-full origin-left bg-gradient-to-r from-brand-blue via-brand-orange to-brand-gold transition-transform duration-150 ease-out"

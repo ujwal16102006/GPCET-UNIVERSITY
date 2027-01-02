@@ -3,7 +3,7 @@ import { Plus_Jakarta_Sans, Roboto } from 'next/font/google';
 import './globals.css';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
-import { FloatingSocial } from '@/components/social/FloatingSocial';
+import { FloatingActions } from '@/components/common/FloatingActions';
 import { ScrollProgress } from '@/components/common/ScrollProgress';
 import { siteInfo } from '@/data/siteData';
 
@@ -42,9 +42,9 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col bg-surface antialiased">
         <ScrollProgress />
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 pt-[79px]">{children}</main>
         <SiteFooter />
-        <FloatingSocial />
+        <FloatingActions />
       </body>
     </html>
   );
